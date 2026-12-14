@@ -1,87 +1,38 @@
----
-layout: compress
----
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:url" content="{{ site.url }}">
+<link rel="icon" href="{{ '/assets/img/favicons/favicon.ico' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/img/favicons/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Pixelify+Sans:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+{% assign cv_file = site.static_files | where: "path", site.cv | first %}
+<canvas id="stars" aria-hidden="true"></canvas>
+<svg id="space" aria-hidden="true"></svg>
+<header><div class="wrap"><div class="tt"><div class="hud" id="hud" aria-live="off"></div>{% include logo.html %}</div>
+<nav><button class="btn ico" id="snd" aria-pressed="true" aria-label="Couper le son"><svg viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 6h3v4H1zM4 5h1v6H4zM5 4h1v8H5zM6 3h1v10H6zM7 2h1v12H7z"/><path class="on" d="M10 6h1v4h-1zM12 4h1v8h-1zM14 2h1v12h-1z"/><path class="off" d="M10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v2h-1zM13 9h1v1h-1zM14 10h1v1h-1zM14 5h1v1h-1zM13 6h1v1h-1zM11 9h1v1h-1zM10 10h1v1h-1z"/></svg></button>{% if cv_file %}<a class="btn pri" href="{{ site.cv | relative_url }}" target="_blank" rel="noopener">Mon CV (PDF)</a>{% endif %}<a href="{{ site.contact_url }}" target="_blank" rel="noopener">Contact</a></nav></div></header>
 
-<!doctype html>
+<div id="graphe">
+<div class="views wrap" id="views" role="group" aria-label="Choisir une vue"></div>
+<div class="sw"><div class="stage"><svg id="g" aria-label="Bulles du portfolio"></svg><div class="over" id="over"><div>Le portfolio a été pulvérisé.<br><small>Appuyez sur Espace pour recommencer</small></div></div></div>
+<aside id="pan" aria-live="polite"></aside></div>
+<div class="mob" id="mob"></div>
+<p class="hint">Cliquez une bulle pour ouvrir sa fiche (et glissez-la pour la déplacer, hors partie). ← → pour marcher, Espace pour sauter (maintenir pour aller plus haut), ↓ pour tirer sur les astéroïdes.</p>
+</div>
 
-{% include origin-type.html %}
+<footer><div class="wrap">{{ site.title }} · portfolio hébergé sur GitHub Pages.</div></footer>
 
-{% include lang.html %}
-
-{% if site.theme_mode %}
-  {% capture prefer_mode %}data-mode="{{ site.theme_mode }}"{% endcapture %}
-{% endif %}
-
-<!-- `site.alt_lang` can specify a language different from the UI -->
-<html lang="{{ site.alt_lang | default: site.lang }}" {{ prefer_mode }}>
-  {% include head.html %}
-
-  <body>
-    {% include sidebar.html lang=lang %}
-
-    <div id="main-wrapper" class="d-flex justify-content-center">
-      <div class="container d-flex flex-column px-xxl-5">
-        {% include topbar.html lang=lang %}
-
-        <div class="row flex-grow-1">
-          <main aria-label="Main Content" class="col-12 col-lg-11 col-xl-9 px-md-4">
-            {% if layout.refactor or layout.layout == 'default' %}
-              {% include refactor-content.html content=content lang=lang %}
-            {% else %}
-              {{ content }}
-            {% endif %}
-          </main>
-
-          <!-- panel -->
-          <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 mb-5 text-muted">
-            <div class="access">
-              {% include_cached update-list.html lang=lang %}
-              {% include_cached trending-tags.html lang=lang %}
-            </div>
-
-            {% for _include in layout.panel_includes %}
-              {% assign _include_path = _include | append: '.html' %}
-              {% include {{ _include_path }} lang=lang %}
-            {% endfor %}
-          </aside>
-        </div>
-
-        <div class="row">
-          <!-- tail -->
-          <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 px-md-4">
-            {% for _include in layout.tail_includes %}
-              {% assign _include_path = _include | append: '.html' %}
-              {% include {{ _include_path }} lang=lang %}
-            {% endfor %}
-
-            {% include_cached footer.html lang=lang %}
-          </div>
-        </div>
-
-        {% include_cached search-results.html lang=lang %}
-      </div>
-
-      <aside aria-label="Scroll to Top">
-        <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow">
-          <i class="fas fa-angle-up"></i>
-        </button>
-      </aside>
-    </div>
-
-    <div id="mask"></div>
-
-    {% if site.pwa.enabled %}
-      {% include_cached notification.html lang=lang %}
-    {% endif %}
-
-    <!-- JavaScripts -->
-
-    {% include js-selector.html %}
-
-    {% if page.mermaid %}
-      {% include mermaid.html %}
-    {% endif %}
-
-    {% include_cached search-loader.html %}
-  </body>
+{% include site-data.html %}
+<script src="{{ '/assets/js/lib/d3.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
 </html>
