@@ -1,0 +1,11 @@
+{%- comment -%}
+  Transforme chaque fiche de _projects/ en données pour assets/js/site.js.
+{%- endcomment -%}
+{%- assign projects = site.projects | sort: "order" -%}
+<script>
+window.SITE={techs:{{ site.data.tech | jsonify }},items:[
+{%- for p in projects -%}
+{"id":{{ p.slug | jsonify }},"t":{{ p.type | default: "personal" | jsonify }},"n":{{ p.title | jsonify }},"d":{{ p.subtitle | default: "" | jsonify }},"img":{% if p.image %}{{ p.image | relative_url | jsonify }}{% else %}""{% endif %},"w":{{ p.size | default: 34 }},"tech":{{ p.tech | default: empty | jsonify }},"game":{{ p.game | default: false }},"url":{{ p.link | default: "" | jsonify }},"video":{{ p.video | default: "" | jsonify }},"vstart":{{ p.video_start | default: 0 }},"html":{{ p.content | markdownify | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]};
+</script>

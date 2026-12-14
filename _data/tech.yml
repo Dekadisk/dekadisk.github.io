@@ -1,0 +1,10 @@
+# Nom affiché de chaque techno, utilisé par le champ `tech` des fiches.
+cpp: C++
+ue: Unreal Engine
+cs: Unity · C#
+dx: DirectX · HLSL
+physx: PhysX
+py: Python
+ui: UI · Slate
+godot: Godot
+lua: Lua · Love2D
