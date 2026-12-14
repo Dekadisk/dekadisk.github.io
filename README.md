@@ -1,6 +1,6 @@
 # [Dekadisk](https://dekadisk.github.io/)
 
-Portfolio en bulles, avec un petit jeu caché : les flèches font marcher l'astronaute autour des planètes, Espace le fait sauter et ↓ tire sur les astéroïdes.
+Portfolio en bulles, avec un petit jeu caché : les flèches font marcher l'astronaute autour des planètes, Espace le fait sauter et ↓ tire sur les astéroïdes. Sur téléphone, les projets s'affichent en liste ; toucher le titre lance le jeu sur une planète seule, avec une manette tactile (◀ ▶ marcher, ✸ tirer, ✕ quitter).
 
 Le site est construit avec Jekyll et publié sur GitHub Pages par le workflow `.github/workflows/pages-deploy.yml` à chaque push sur `master`.
 

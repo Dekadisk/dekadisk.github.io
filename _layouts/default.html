@@ -23,10 +23,15 @@
 
 <div id="graphe">
 <div class="views wrap" id="views" role="group" aria-label="Choisir une vue"></div>
+<ul class="list" id="list"></ul>
 <div class="sw"><div class="stage"><svg id="g" aria-label="Bulles du portfolio"></svg><div class="over" id="over"><div>Le portfolio a été pulvérisé.<br><small>Appuyez sur Espace pour recommencer</small></div></div></div>
 <aside id="pan" aria-live="polite"></aside></div>
-<div class="mob" id="mob"></div>
-<p class="hint">Cliquez une bulle pour ouvrir sa fiche (et glissez-la pour la déplacer, hors partie). ← → pour marcher, Espace pour sauter (maintenir pour aller plus haut), ↓ pour tirer sur les astéroïdes.</p>
+<p class="hint" id="hint">Cliquez une bulle pour ouvrir sa fiche (et glissez-la pour la déplacer, hors partie). ← → pour marcher, Espace pour sauter (maintenir pour aller plus haut), ↓ pour tirer sur les astéroïdes.</p>
+</div>
+
+<div class="pad" id="pad" aria-hidden="true">
+<div><button tabindex="-1" data-k="ArrowLeft"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M1 3h1v1H1zM2 2h1v3H2zM3 1h1v5H3zM4 0h1v7H4z"/></svg></button><button tabindex="-1" data-k="ArrowRight"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M5 3h1v1H5zM4 2h1v3H4zM3 1h1v5H3zM2 0h1v7H2z"/></svg></button></div>
+<div><button tabindex="-1" data-k="fire"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M3 0h1v2H3zM3 5h1v2H3zM0 3h2v1H0zM5 3h2v1H5zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5zM2 2h3v3H2z"/></svg></button><button tabindex="-1" data-k="quit" aria-label="Quitter le jeu"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h2v1H0zM1 1h2v1H1zM2 2h3v1H2zM3 3h1v1H3zM2 4h3v1H2zM1 5h2v1H1zM0 6h2v1H0zM5 0h2v1H5zM4 1h2v1H4zM4 5h2v1H4zM5 6h2v1H5z"/></svg></button></div>
 </div>
 
 <footer><div class="wrap">{{ site.title }} · portfolio hébergé sur GitHub Pages.</div></footer>
