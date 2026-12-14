@@ -38,7 +38,7 @@ aside.open{transform:none!important}
 aside .tb{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:4px 4px 4px 12px;background:var(--acc);color:#000;font:600 15px 'Pixelify Sans',monospace;text-transform:uppercase;letter-spacing:.06em;background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.12) 3px 4px)}
 aside .tb .x{box-shadow:none!important;background:#000!important;color:var(--acc)!important}
 aside .ph{margin:8px 0 0;box-shadow:0 0 0 2px #1d7a43;line-height:0}
-aside .ph canvas{width:100%;aspect-ratio:120/68;image-rendering:pixelated;display:block}
+aside .ph img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 aside .in{padding:16px 22px 22px!important}
 aside h3{font:600 30px 'Pixelify Sans',monospace!important;color:var(--head);margin:0 0 4px!important}
 aside .d{font-family:'Pixelify Sans',monospace}

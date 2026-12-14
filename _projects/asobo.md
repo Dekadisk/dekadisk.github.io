@@ -8,4 +8,4 @@ tech: [cpp, py, ui]
 game: true
 order: 3
 ---
-Quelques mois au sein de l'équipe Microsoft Flight Simulator : gameplay, son et moteur, en C++, XML et Python.
+I spent a few months working as a gameplay programmer for Asobo, as part of the Microsoft Flight Simulator team. Sadly, a NDA prevents me from talking about most of the things I did there, and will do so until August! Until then, this article is a placeholder.
