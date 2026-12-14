@@ -4,6 +4,12 @@ source "https://rubygems.org"
 
 gem "jekyll", "~> 4.3"
 
+# Retirés des gems par défaut depuis Ruby 3.4, mais encore requis par Jekyll 4.3.
+gem "bigdecimal"
+gem "csv"
+gem "base64"
+gem "logger"
+
 group :test do
   gem "html-proofer", "~> 4.4"
 end
