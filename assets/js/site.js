@@ -77,14 +77,14 @@ function open(i){
   pan.innerHTML=`<div class="tb"><span>Outil</span><button class="x" aria-label="Fermer">×</button></div><div class="in"><h3>${esc(i.n)}</h3><div class="d">Utilisé dans ${i.uses.length} projet${i.uses.length>1?'s':''}</div><ul class="uses">${i.uses.map(u=>`<li><a href="#" data-id="${esc(u.id)}">${esc(u.n)}</a></li>`).join('')}</ul></div>`;
   pan.querySelectorAll('.uses a').forEach(a=>a.onclick=e=>{e.preventDefault();open(items.find(x=>x.id==a.dataset.id))});
  }else{
-  pan.innerHTML=`<div class="tb"><span>${K[i.t]}</span><button class="x" aria-label="Fermer">×</button></div>${i.img?`<div class="ph"><canvas data-src="${esc(i.img)}" aria-hidden="true"></canvas></div>`:''}<div class="in"><h3>${esc(i.n)}</h3><div class="d">${esc(i.d)}</div>
+  pan.innerHTML=`<div class="tb"><span>${K[i.t]}</span><button class="x" aria-label="Fermer">×</button></div>${i.img?`<div class="ph"><img src="${esc(i.img)}" alt=""></div>`:''}<div class="in"><h3>${esc(i.n)}</h3><div class="d">${esc(i.d)}</div>
  <div class="tags">${i.tech.map(t=>`<span>${esc(techs[t])}</span>`).join('')}</div>
  ${i.video?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(i.video)}${i.vstart?'?start='+(+i.vstart):''}" title="Vidéo : ${esc(i.n)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:''}
  <div class="body">${i.html}</div>
  ${i.url?`<p><a href="${esc(i.url)}" target="_blank" rel="noopener">Voir le projet</a></p>`:''}</div>`;
   pan.querySelectorAll('.body img').forEach(m=>{m.loading='lazy';m.decoding='async'});
  }
- pan.querySelectorAll('canvas[data-src]').forEach(c=>{const im=new Image();im.onload=()=>{c.width=120;c.height=68;const x=c.getContext('2d');x.imageSmoothingEnabled=true;const r=Math.max(120/im.width,68/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(120-w)/2,(68-h)/2,w,h)};im.src=c.dataset.src});pan.classList.add('open');document.body.classList.add('reading');pan.querySelector('.x').onclick=close;
+ pan.classList.add('open');document.body.classList.add('reading');pan.querySelector('.x').onclick=close;
 }
 function close(){pan.classList.remove('open');document.body.classList.remove('reading');N.forEach(n=>n.el.classList.remove('dim'))}
 document.getElementById('views').innerHTML=Object.entries(views).filter(([k])=>k!='solo').map(([k,v])=>`<button data-v="${k}" aria-pressed="false">${v.l}</button>`).join('');
